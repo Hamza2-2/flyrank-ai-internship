@@ -8,7 +8,7 @@ Prior-eligible test candidates: 13,178; adequately observed outcome labels: 12,3
 
 The rule is a new historical-momentum/visibility/position comparator, not the starter freshness/depth rule. No current dim_content or fixed-window query facts are used. Client bootstrap uncertainty, macro metrics (excluding single-class discrimination), effective K, cohort-flow counts and environment are recorded in `work/outputs/warehouse_metrics.json`; recommendations are bounded and synthetic-ID-safe. Source and executed notebook provide reproduction. No refresh intervention, causal benefit or Google algorithm claim is established.
 
-[Built on the FlyRank ML Internship dataset](https://flyrank.ai). The original starter paper remains distinct; integrate this genuine extension only after editor review.
+[Built on the FlyRank ML Internship dataset](https://flyrank.ai). The original starter paper remains distinct; integrate this genuine extension only after editor review. (Since integrated into the [paper](https://hamza2-2.github.io/flyrank-ai-internship/); editor review remains pending.)
 
 ## Protocol deviation
 

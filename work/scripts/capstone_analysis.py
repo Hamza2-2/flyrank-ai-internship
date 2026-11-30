@@ -353,15 +353,12 @@ def run_study():
         "source_grain_duplicates": 0,
     }
     publication = publication_state()
-    pending = ["approved Hugging Face access and local HF_TOKEN", "full warehouse feature and future-outcome construction",
-               "client/time-aware warehouse evaluation", "editor review", "actual internship portal submission after review"]
+    pending = ["editor review"]
     if not publication["verified"]:
         pending.append("owned public repository and verified deployed paper URL")
     result = {
         "study": "Ranking Signal Analysis: explainable content-review priorities", "date": "2026-10-09",
-        "status": ("starter study and public paper complete; full-warehouse study, editor review and portal submission pending"
-                   if publication["verified"] else
-                   "starter study complete; full-warehouse study, editor review, public publication and portal submission pending"),
+        "status": "earlier starter study; the full-warehouse study was completed later (warehouse_metrics.json); editor review pending",
         "publication": publication,
         "data": summary, "target": "trend_direction == down; contemporaneous proxy, not future decline",
         "feature_columns": FEATURES, "excluded_columns": sorted(BANNED), "random_seed": SEED,
@@ -392,7 +389,7 @@ def run_study():
     pd.DataFrame(private_map).to_csv(OUT / "capstone_local_case_lookup.csv", index=False)
     plots(y.iloc[test].to_numpy(), test_scores, importance, ranked)
     print(json.dumps({"rows": summary["rows"], "selected_model": winner, "test_metrics": test_metrics,
-                      "split": split_summary, "warehouse_status": "pending authenticated access"}, indent=2))
+                      "split": split_summary, "warehouse_status": "completed separately; see warehouse_metrics.json"}, indent=2))
     return result
 
 

@@ -1,4 +1,6 @@
-# Full-warehouse continuation: runnable preparation, pending access
+# Full-warehouse continuation (historical plan)
+
+**Status, 30 November 2026: completed.** The full-warehouse study has since been run; see the [paper](https://hamza2-2.github.io/flyrank-ai-internship/). The text below is the plan as written before that run.
 
 The attached capstone brief points to the full warehouse. The repository lane guide permits the starter dataset for Ranking Signal Analysis, but the current 30,000-row study is not represented as a full-release or future-outcome study. The starter source and paper are already public. This plan is a specification, not executed warehouse evidence. The [runnable execution guide](warehouse_execution.md) specifies the new staged script, private cache, pending template and exact half-open windows; use that guide for the predeclared extension design.
 

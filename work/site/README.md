@@ -1,5 +1,7 @@
 # Research paper and backend portfolio
 
+**Old snapshot.** `dist/` is the first starter-data site. The live site is built from `docs/`: https://hamza2-2.github.io/flyrank-ai-internship/
+
 The published paper is `dist/index.html`; the portfolio is `dist/portfolio.html`. Source content and figures come from the executed capstone. No private warehouse rows, raw exports, tokens, or client identities are copied into this site.
 
 Build from the repository root after notebook execution: `python work/scripts/build_site.py` (install `work/requirements-execution.txt` first).

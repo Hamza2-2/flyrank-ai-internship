@@ -1,7 +1,7 @@
 {
   "study": "Ranking Signal Analysis: explainable content-review priorities",
   "date": "2026-10-09",
-  "status": "starter study and public paper complete; full-warehouse study, editor review and portal submission pending",
+  "status": "earlier starter study; the full-warehouse study was completed later (warehouse_metrics.json); editor review pending",
   "publication": {
     "verified": true,
     "paper_url": "https://hamza2-2.github.io/flyrank-ai-internship/",
@@ -520,10 +520,6 @@
     "matplotlib": "3.11.2"
   },
   "pending_requirements": [
-    "approved Hugging Face access and local HF_TOKEN",
-    "full warehouse feature and future-outcome construction",
-    "client/time-aware warehouse evaluation",
-    "editor review",
-    "actual internship portal submission after review"
+    "editor review"
   ]
 }

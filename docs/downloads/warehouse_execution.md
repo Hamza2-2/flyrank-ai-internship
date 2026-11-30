@@ -1,4 +1,6 @@
-# Runnable warehouse extension — prepared, gated execution pending
+# Runnable warehouse extension (historical plan)
+
+**Status, 30 November 2026: completed.** The full-warehouse study has since been run; see the [paper](https://hamza2-2.github.io/flyrank-ai-internship/). The text below is the plan as written before that run.
 
 The starter study and public paper are already published. This new extension has **not** read gated warehouse data, trained a warehouse model, or generated warehouse performance results. Offline synthetic checks validate implementation mechanics only. The public dataset card confirms release identity/file layout; actual field types and grain must pass authenticated inspection before fitting. The intended study is a retrospective time-aware backtest with forward-window labels, not prospective live data collection: report dates precede each decision, but historical ingestion/vintage/finalization at that date is unverified.
 

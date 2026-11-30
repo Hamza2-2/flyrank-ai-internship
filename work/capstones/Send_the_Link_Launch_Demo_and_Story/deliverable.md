@@ -29,6 +29,6 @@ The matching ICS is **not calendar-imported**. `reminder_screenshot.png` shows t
 
 ## Honest completion boundaries and source discrepancy
 
-The local reminder/context exist; The next intention and GitHub interview action are confirmed. Toolkit/Claude UI evidence remains unconfirmed. Repo: `https://github.com/Hamza2-2/flyrank-ai-internship`; see its submission index for publication status. Document scripts do not send messages or submit to the portal.
+The local reminder/context exist; The next intention and GitHub interview action are confirmed. Toolkit/Claude UI evidence remains unconfirmed. Repo: `https://github.com/Hamza2-2/flyrank-ai-internship`. Document scripts do not send messages or submit to the portal.
 
 The [live Week 10 guide](https://aifluency.flyrank.ai/week-10.html), checked 2026-10-09, adds a broader launch/demo/story package. This note follows the supplied maintenance card; check the current portal card before submission. A demo, badge, or showcase submission is not established by this note.
