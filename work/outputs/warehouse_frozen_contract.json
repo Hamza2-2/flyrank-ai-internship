@@ -1,0 +1,218 @@
+{
+  "status": "passed",
+  "stage": "freeze",
+  "revision": "50cbf7c3909d07be4d1b5906b4d09e882e5acbf2",
+  "policy": {
+    "source_repository": "FlyRank/internship-warehouse",
+    "revision": "50cbf7c3909d07be4d1b5906b4d09e882e5acbf2",
+    "release_build": "flyrank_pseudonymized_warehouse_release_v20260703",
+    "decisions_at_midnight": [
+      "2025-12-01",
+      "2026-02-01",
+      "2026-04-01",
+      "2026-06-01"
+    ],
+    "training_decisions": [
+      "2025-12-01",
+      "2026-02-01"
+    ],
+    "validation_decision": "2026-04-01",
+    "test_decision": "2026-06-01",
+    "feature_window": "[D-90 days,D)",
+    "prior_reference": "[D-30 days,D)",
+    "past_comparison": "[D-60 days,D-30 days)",
+    "outcome": "[D,D+30 days)",
+    "minimum_observed_feature_days": 72,
+    "minimum_observed_reference_days": 24,
+    "minimum_observed_past_comparison_days": 24,
+    "minimum_prior_impressions": 100,
+    "minimum_observed_outcome_days": 24,
+    "decline_rate_ratio_threshold": 0.8,
+    "client_start_required_before_feature_start": true,
+    "observed_search_rule": "gsc_data_available IS TRUE and non-null, finite nonnegative impressions; invalid metrics counted and excluded",
+    "position_rule": "only finite positive measured positions; impression-weighted aggregation; do not use position zero as rank",
+    "target_rule": "future observed daily impression rate / prior observed daily impression rate < 0.8",
+    "no_positive_future_volume_filter": true,
+    "feature_columns": [
+      "log_impressions90",
+      "log_clicks90",
+      "log_impressions30",
+      "ctr90_pct",
+      "position90",
+      "position30",
+      "position_variation90",
+      "prior_momentum_pct",
+      "coverage90",
+      "coverage30",
+      "has_position",
+      "has_complete_clicks90",
+      "active_impression_days90",
+      "days_since_last_impression"
+    ],
+    "client_test_fraction": 0.25,
+    "client_validation_fraction_of_remaining": 0.25,
+    "seed": 2030,
+    "maximum_fit_rows": 250000,
+    "model_selection": "highest validation average precision, fixed two candidates; never June outcomes",
+    "baseline": "new prior-only rule: 65% prior decline momentum, 20% train-CDF visibility, 15% measured-position opportunity",
+    "candidates": {
+      "logistic_regression": {
+        "C": 1.0,
+        "max_iter": 1500
+      },
+      "random_forest": {
+        "n_estimators": 120,
+        "max_depth": 8,
+        "min_samples_leaf": 50
+      }
+    },
+    "no_snapshot_or_query_features": true,
+    "availability_limitation": "report dates are historical but ingestion/as-of vintages are unavailable; finalized snapshot backtest, not prospective live collection"
+  },
+  "run_type": "original fixed-holdout retrospective backtest",
+  "policy_sha256": "8458d0b0cb2d44a4c6dae80700e79ec9268196a5d9fc22dd9414c33343440d32",
+  "source_code_sha256": "625f676cb5a7e4515f07956c2aeeaa2576634d7575e452ab8df5aae836d526a6",
+  "selected_model": "random_forest",
+  "validation_metrics": {
+    "prior_rule": {
+      "rows": 10,
+      "base_rate": 0.1,
+      "majority_class_accuracy": 0.9,
+      "both_classes_observed": true,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "precision_at_50": 0.1,
+      "effective_k_at_50": 10,
+      "lift_at_50_vs_base_rate": 1.0,
+      "precision_at_100": 0.1,
+      "effective_k_at_100": 10,
+      "lift_at_100_vs_base_rate": 1.0,
+      "precision_at_250": 0.1,
+      "effective_k_at_250": 10,
+      "lift_at_250_vs_base_rate": 1.0
+    },
+    "logistic_regression": {
+      "rows": 10,
+      "base_rate": 0.1,
+      "majority_class_accuracy": 0.9,
+      "both_classes_observed": true,
+      "roc_auc": 0.2222222222222222,
+      "average_precision": 0.125,
+      "precision_at_50": 0.1,
+      "effective_k_at_50": 10,
+      "lift_at_50_vs_base_rate": 1.0,
+      "precision_at_100": 0.1,
+      "effective_k_at_100": 10,
+      "lift_at_100_vs_base_rate": 1.0,
+      "precision_at_250": 0.1,
+      "effective_k_at_250": 10,
+      "lift_at_250_vs_base_rate": 1.0
+    },
+    "random_forest": {
+      "rows": 10,
+      "base_rate": 0.1,
+      "majority_class_accuracy": 0.9,
+      "both_classes_observed": true,
+      "roc_auc": 0.5555555555555556,
+      "average_precision": 0.2,
+      "precision_at_50": 0.1,
+      "effective_k_at_50": 10,
+      "lift_at_50_vs_base_rate": 1.0,
+      "precision_at_100": 0.1,
+      "effective_k_at_100": 10,
+      "lift_at_100_vs_base_rate": 1.0,
+      "precision_at_250": 0.1,
+      "effective_k_at_250": 10,
+      "lift_at_250_vs_base_rate": 1.0
+    }
+  },
+  "june_values_accessed": false,
+  "model_artifact_sha256": "a0b5461df5bfcc097c4c44fad3506c70dada6badc927f2ef56baf19850942fc1",
+  "clients_cache_sha256": "40c34d7d3373a34e21d77a2ecb2d3415d532932f8ba59ab4b59d8fb95a3bd9b3",
+  "cohort_flow": [
+    {
+      "decision_date": "2025-12-01",
+      "aggregate_page_rows": 255211,
+      "preeligible_rows": 19642,
+      "client_join_unmatched_rows": 0,
+      "unknown_or_late_search_start": 135263,
+      "insufficient_90_day_coverage": 233683,
+      "insufficient_reference_coverage": 216137,
+      "insufficient_past_comparison_coverage": 226064,
+      "insufficient_prior_impressions": 209661,
+      "invalid_prior_rate": 155808,
+      "prior_eligible_labels_undefined": 515,
+      "reason_counts_can_overlap": true,
+      "june_outcomes_available": false
+    },
+    {
+      "decision_date": "2026-02-01",
+      "aggregate_page_rows": 323413,
+      "preeligible_rows": 36589,
+      "client_join_unmatched_rows": 0,
+      "unknown_or_late_search_start": 89259,
+      "insufficient_90_day_coverage": 274313,
+      "insufficient_reference_coverage": 260667,
+      "insufficient_past_comparison_coverage": 269639,
+      "insufficient_prior_impressions": 259847,
+      "invalid_prior_rate": 202229,
+      "prior_eligible_labels_undefined": 458,
+      "reason_counts_can_overlap": true,
+      "june_outcomes_available": false
+    },
+    {
+      "decision_date": "2026-04-01",
+      "aggregate_page_rows": 380147,
+      "preeligible_rows": 58222,
+      "client_join_unmatched_rows": 0,
+      "unknown_or_late_search_start": 76304,
+      "insufficient_90_day_coverage": 318335,
+      "insufficient_reference_coverage": 285427,
+      "insufficient_past_comparison_coverage": 310099,
+      "insufficient_prior_impressions": 279298,
+      "invalid_prior_rate": 203879,
+      "prior_eligible_labels_undefined": 3606,
+      "reason_counts_can_overlap": true,
+      "june_outcomes_available": false
+    },
+    {
+      "decision_date": "2026-06-01",
+      "aggregate_page_rows": 389153,
+      "preeligible_rows": 78386,
+      "client_join_unmatched_rows": 0,
+      "unknown_or_late_search_start": 33458,
+      "insufficient_90_day_coverage": 297601,
+      "insufficient_reference_coverage": 279451,
+      "insufficient_past_comparison_coverage": 285238,
+      "insufficient_prior_impressions": 277906,
+      "invalid_prior_rate": 151724,
+      "prior_eligible_labels_undefined": null,
+      "reason_counts_can_overlap": true,
+      "june_outcomes_available": false
+    }
+  ],
+  "groups": {
+    "train": 19,
+    "validation": 7,
+    "test": 9
+  },
+  "actual_usable_groups": {
+    "train": 15,
+    "validation": 2,
+    "test_prior_eligible": 9
+  },
+  "client_join_audit": {
+    "before_rows": 1347924,
+    "after_rows": 1347924,
+    "unmatched_rows": 0,
+    "unmatched_rows_excluded": true
+  },
+  "fit_rows": {
+    "training_total": 51372,
+    "training_fitted": 51372,
+    "development_total": 51382,
+    "development_fitted": 51382
+  },
+  "temporal_embargo": "last training outcome ends 2026-03-03 < validation decision 2026-04-01; validation outcome ends 2026-05-01 < test decision 2026-06-01",
+  "client_groups_defined_from_prior_only_eligibility": true
+}

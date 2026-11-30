@@ -1,0 +1,237 @@
+{
+  "scope": "all prior-eligible held-out clients, without selecting on June label coverage",
+  "recommendations": [
+    {
+      "rank": 1,
+      "case": "Warehouse review W01",
+      "score": 0.626,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 2,
+      "case": "Warehouse review W02",
+      "score": 0.6159,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 3,
+      "case": "Warehouse review W03",
+      "score": 0.6037,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 4,
+      "case": "Warehouse review W04",
+      "score": 0.5767,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 5,
+      "case": "Warehouse review W05",
+      "score": 0.5639,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 6,
+      "case": "Warehouse review W06",
+      "score": 0.5626,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 7,
+      "case": "Warehouse review W07",
+      "score": 0.562,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 8,
+      "case": "Warehouse review W08",
+      "score": 0.5426,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 9,
+      "case": "Warehouse review W09",
+      "score": 0.5421,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 10,
+      "case": "Warehouse review W10",
+      "score": 0.5327,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 11,
+      "case": "Warehouse review W11",
+      "score": 0.5291,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 12,
+      "case": "Warehouse review W12",
+      "score": 0.5285,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 13,
+      "case": "Warehouse review W13",
+      "score": 0.5249,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 14,
+      "case": "Warehouse review W14",
+      "score": 0.5193,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 15,
+      "case": "Warehouse review W15",
+      "score": 0.5081,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 16,
+      "case": "Warehouse review W16",
+      "score": 0.5068,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 17,
+      "case": "Warehouse review W17",
+      "score": 0.5039,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 18,
+      "case": "Warehouse review W18",
+      "score": 0.5038,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 19,
+      "case": "Warehouse review W19",
+      "score": 0.5027,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    },
+    {
+      "rank": 20,
+      "case": "Warehouse review W20",
+      "score": 0.5007,
+      "reason_codes": [
+        "prior_only_model_future_decline_score",
+        "prior_impression_decline",
+        "low_ctr_measured_position"
+      ],
+      "action": "Verify current search evidence, measurement and page/query relevance before editing",
+      "confidence": "observational future-outcome association; editorial benefit unvalidated"
+    }
+  ]
+}

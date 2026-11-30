@@ -1,0 +1,13 @@
+{
+  "status": "succeeded",
+  "repository_url": "https://github.com/Hamza2-2/flyrank-ai-internship",
+  "access": "public",
+  "backend_hosting": "local demonstration; production deployment is the confirmed next case",
+  "provider": "github_pages",
+  "paper_url": "https://hamza2-2.github.io/flyrank-ai-internship/",
+  "portfolio_url": "https://hamza2-2.github.io/flyrank-ai-internship/portfolio.html",
+  "source_commit": "d64dc02859e4828dd58f4ba441f5f131e9c015cb",
+  "verified_at_utc": "2026-10-09T17:36:03Z",
+  "anonymous_http_status": 200,
+  "data_credit_verified": true
+}

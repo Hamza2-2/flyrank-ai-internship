@@ -1,0 +1,419 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A time-aware, client-held-out backtest of search signals for content-decline review."><title>Did search signals transfer to unseen clients? | Hamza Afzal</title><link rel="stylesheet" href="assets/style.css"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"></head><body><a class="skip" href="#main">Skip to content</a><header class="nav"><a class="brand" href="portfolio.html">HAMZA AFZAL</a><nav aria-label="Main navigation"><a href="index.html">Research paper</a><a href="portfolio.html">Portfolio</a><a href="https://github.com/Hamza2-2/flyrank-ai-internship">Source</a></nav></header><section class="hero"><p class="eyebrow">FLYRANK AI INTERNSHIP · RANKING SIGNAL ANALYSIS</p><h1>Did search signals transfer to unseen clients?</h1><p class="lede">A time-aware backtest of content-decline ranking on the full pseudonymized search warehouse.</p><p class="byline">Hamza Afzal</p></section><main id="main" style="max-width:900px;margin:0 auto;padding:24px 16px"><h2 id="abstract">Abstract</h2>
+<p>We asked whether historical Google Search signals can rank which already-visible pages of unseen clients will lose impressions in the following 30 days. Using the FlyRank pseudonymized warehouse, we built features from the 90 days before each decision date, labelled decline from the next 30 days, and held test clients out of development. We froze a historical hand rule, a logistic regression and a random forest, selected the forest on a very small validation set (10 pages), and evaluated June 2026 on 12,308 pages from 9 unseen clients after one documented data-quality deviation. The selected forest scored average precision 0.427, below the decline base rate of 0.438, while the hand rule scored 0.577, although the client-bootstrap interval for the difference (-0.244 to 0.024) includes zero. We therefore recommend the transparent rule as a human review queue and do not recommend deploying either learned model.</p>
+<h2 id="1-introduction-and-problem-statement">1. Introduction and problem statement</h2>
+<p>A content editor can only inspect a few pages. The decision this work supports is <strong>which pages to review first</strong> because their search visibility may fall. A wrong pick costs review time or an unnecessary edit; a miss delays attention to a real decline. The study sits in the Ranking Signal Analysis lane: which safe search signals are associated with later movement, and what an editor can reasonably do with them.</p>
+<h2 id="2-data">2. Data</h2>
+<ul>
+<li><strong>Release:</strong> FlyRank internship warehouse, build v20260703, pinned revision <code>50cbf7c3909d07be4d1b5906b4d09e882e5acbf2</code>.</li>
+<li><strong>Tables:</strong> <code>fact_content_daily_performance</code> (78,835,655 daily rows, reconciled to the release manifest) and <code>dim_clients</code> (only the search-data start date).</li>
+<li><strong>Grain of the study:</strong> one page (client x content item) at one decision date.</li>
+<li><strong>Decision dates:</strong> 2025-12-01 and 2026-02-01 (training), 2026-04-01 (validation), 2026-06-01 (test).</li>
+<li><strong>Windows:</strong> features from [D-90, D), reference rate from [D-30, D), outcome from [D, D+30).</li>
+<li><strong>Excluded:</strong> the 90-day query table (its fixed window overlaps the outcome), current content metadata (historical availability unproved), analytics fields (availability differs by client). IDs are used only for joins and splits.</li>
+<li>No client names, domains, URLs, queries or raw rows are published.</li>
+</ul>
+<h2 id="3-methodology">3. Methodology</h2>
+<p><strong>Eligibility, using only pre-decision data:</strong> client search history starting at least 90 days earlier; at least 72 observed days of 90 and 24 of each recent 30; at least 100 impressions in the reference window. <code>gsc_data_available IS TRUE</code> defines an observed day; false or missing is not zero traffic.</p>
+<p><strong>Label:</strong> decline = observed daily impression rate in the outcome window below 80% of the reference rate, requiring at least 24 observed outcome days.</p>
+<p><strong>Features (14):</strong> log impressions and clicks, click-through rate, impression-weighted position and its variation, prior 30-day momentum, coverage and activity counts, and measurement flags.</p>
+<p><strong>Baseline rule:</strong> 0.65 x prior-decline momentum + 0.20 x visibility percentile + 0.15 x visibility x position opportunity. No outcome information is fitted.</p>
+<p><strong>Models:</strong> logistic regression (C=1) and a random forest (120 trees, depth 8, minimum leaf 50), fixed in advance. Selection used validation average precision only; the models were then fitted on development data and frozen with file hashes.</p>
+<p><strong>Validation design:</strong> time-aware (every training outcome ends before the validation decision, and validation ends before the test decision) and grouped by client (test clients never appear in development). Training rows fitted: 51,372. Single-signal check on development rows and test rows is descriptive and was computed after the result.</p>
+<p><strong>Leakage checks:</strong> features stop before the decision date; no outcome-derived column or ID is a feature; frozen model, data and code hashes were verified before evaluation.</p>
+<h3 id="protocol-deviation">Protocol deviation</h3>
+<p>The June partition contains duplicate daily rows (6,390 excess rows affecting 355 of 409,205 June page records). The pipeline stopped. After June had been queried, but before any metric was computed, we adopted one rule: drop every affected page. Model, features, label and evaluation code were unchanged, and <strong>none of the affected pages was among the test candidates</strong>. June is still no longer an untouched sealed test in the strict sense.</p>
+<h2 id="4-results">4. Results</h2>
+<p>Test: 13,178 pre-eligible pages, 12,308 with a defined outcome (870 undefined and excluded from metrics). Base rate 0.438.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Scorer</th>
+<th>Average precision</th>
+<th>ROC AUC</th>
+<th>P@50</th>
+<th>P@100</th>
+<th>P@250</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historical rule</td>
+<td>0.577</td>
+<td>0.610</td>
+<td>0.76</td>
+<td>0.76</td>
+<td>0.81</td>
+</tr>
+<tr>
+<td>Logistic regression</td>
+<td>0.487</td>
+<td>0.535</td>
+<td>0.74</td>
+<td>0.66</td>
+<td>0.65</td>
+</tr>
+<tr>
+<td>Random forest (selected on validation)</td>
+<td>0.427</td>
+<td>0.453</td>
+<td>0.78</td>
+<td>0.67</td>
+<td>0.54</td>
+</tr>
+</tbody>
+</table></div>
+<p><img style="max-width:100%;height:auto" alt="Average precision by scorer" src="assets/warehouse_average_precision.png" /></p>
+<p><img style="max-width:100%;height:auto" alt="Precision by review budget" src="assets/warehouse_precision_at_k.png" /></p>
+<p><strong>Reading the table.</strong> The forest's top 50 is slightly better than the rule's (0.78 against 0.76), but it falls behind from 100 pages on and its overall ordering is worse than random (ROC AUC 0.453). The difference in average precision (forest minus rule) has a client-bootstrap 95% interval of -0.244 to 0.024.</p>
+<p><strong>Per held-out client the picture differs.</strong></p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Pages</th>
+<th>Base rate</th>
+<th>Rule AP</th>
+<th>Forest AP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Held-out group 1</td>
+<td>2</td>
+<td>0.000</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Held-out group 2</td>
+<td>578</td>
+<td>0.324</td>
+<td>0.399</td>
+<td>0.433</td>
+</tr>
+<tr>
+<td>Held-out group 3</td>
+<td>3,028</td>
+<td>0.807</td>
+<td>0.839</td>
+<td>0.819</td>
+</tr>
+<tr>
+<td>Held-out group 4</td>
+<td>1</td>
+<td>1.000</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Held-out group 5</td>
+<td>39</td>
+<td>0.410</td>
+<td>0.342</td>
+<td>0.479</td>
+</tr>
+<tr>
+<td>Held-out group 6</td>
+<td>221</td>
+<td>0.661</td>
+<td>0.675</td>
+<td>0.592</td>
+</tr>
+<tr>
+<td>Held-out group 7</td>
+<td>762</td>
+<td>0.286</td>
+<td>0.261</td>
+<td>0.242</td>
+</tr>
+<tr>
+<td>Held-out group 8</td>
+<td>17</td>
+<td>0.118</td>
+<td>0.117</td>
+<td>0.625</td>
+</tr>
+<tr>
+<td>Held-out group 9</td>
+<td>7,660</td>
+<td>0.310</td>
+<td>0.350</td>
+<td>0.356</td>
+</tr>
+</tbody>
+</table></div>
+<p>Averaged equally over the clients that have both outcomes, the forest is ahead (0.507 against 0.426), largely because of one 17-page group. In the two largest groups both scorers sit close to the base rate, and those two hold 87% of test pages. Much of the pooled gap therefore reflects how scores order clients with different decline rates, not better ordering inside a client.</p>
+<p><strong>Why the models struggled.</strong> Decline was far rarer in development rows (0.145) than in June (0.438), and several signals changed direction:</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Signal (single-signal ROC AUC for decline)</th>
+<th>Development, Dec and Feb</th>
+<th>June, unseen clients</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>log_impressions90</code></td>
+<td>0.583</td>
+<td>0.569</td>
+</tr>
+<tr>
+<td><code>log_clicks90</code></td>
+<td>0.512</td>
+<td>0.527</td>
+</tr>
+<tr>
+<td><code>log_impressions30</code></td>
+<td>0.593</td>
+<td>0.547</td>
+</tr>
+<tr>
+<td><code>ctr90_pct</code></td>
+<td>0.420</td>
+<td>0.482</td>
+</tr>
+<tr>
+<td><code>position90</code></td>
+<td>0.476</td>
+<td>0.568</td>
+</tr>
+<tr>
+<td><code>position30</code></td>
+<td>0.483</td>
+<td>0.555</td>
+</tr>
+<tr>
+<td><code>position_variation90</code></td>
+<td>0.413</td>
+<td>0.538</td>
+</tr>
+<tr>
+<td><code>prior_momentum_pct</code></td>
+<td>0.479</td>
+<td>0.390</td>
+</tr>
+<tr>
+<td><code>coverage90</code></td>
+<td>0.452</td>
+<td>0.612</td>
+</tr>
+<tr>
+<td><code>coverage30</code></td>
+<td>0.504</td>
+<td>0.517</td>
+</tr>
+<tr>
+<td><code>has_position</code></td>
+<td>0.500</td>
+<td>0.500</td>
+</tr>
+<tr>
+<td><code>has_complete_clicks90</code></td>
+<td>0.500</td>
+<td>0.500</td>
+</tr>
+<tr>
+<td><code>active_impression_days90</code></td>
+<td>0.452</td>
+<td>0.612</td>
+</tr>
+<tr>
+<td><code>days_since_last_impression</code></td>
+<td>0.502</td>
+<td>0.506</td>
+</tr>
+</tbody>
+</table></div>
+<p><img style="max-width:100%;height:auto" alt="Signal direction on development and test rows" src="assets/warehouse_signals.png" /></p>
+<p>Prior momentum kept its direction (AUC below 0.5 means a recent fall goes with further decline) and was stronger in June. Position, position variation and activity counts moved from one side of 0.5 to the other, so a model fitted on them learned relationships that did not hold.</p>
+<h2 id="5-limitations-and-honest-framing">5. Limitations and honest framing</h2>
+<ul>
+<li><strong>Validation was 10 pages.</strong> Model selection between the two candidates carries almost no information.</li>
+<li><strong>Nine test clients, two dominant.</strong> Intervals are wide and results are sensitive to which clients are held out.</li>
+<li><strong>Retrospective backtest.</strong> Historical data-arrival times are unknown, so real-time availability is assumed.</li>
+<li><strong>Outcome coverage.</strong> Pages without 24 observed outcome days are excluded, which can bias results.</li>
+<li><strong>Deviation.</strong> The duplicate-row rule was set after June was first queried.</li>
+<li>Results are <strong>observed and directional</strong>. They do not show causes, Google ranking factors, or that editing a page will recover traffic.</li>
+</ul>
+<h2 id="6-ranked-recommendations">6. Ranked recommendations</h2>
+<p><strong>Action playbook:</strong> (1) rank pages by the historical rule; (2) check tracking and seasonality before touching content; (3) for page-one or page-two pages with low click-through, review title and snippet; (4) otherwise check indexing, freshness and competing pages; (5) record the decision and re-check after 30 days; (6) do not automate edits.</p>
+<p>The top 20 test candidates by the rule are below. Using the rule rather than the validation-selected forest was decided after seeing the June result. Labels are synthetic, values are rounded, and no page content was reviewed.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Prior 30-day change</th>
+<th>Position</th>
+<th>Reason codes</th>
+<th>Action</th>
+<th>Wrong if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>-90%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>-75%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>-85%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>-80%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>-95%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two</td>
+<td>Check what changed: indexing, freshness, competing pages</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>-90%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>-70%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two</td>
+<td>Check what changed: indexing, freshness, competing pages</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>-75%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>-75%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>-70%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>-70%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two</td>
+<td>Check what changed: indexing, freshness, competing pages</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>-85%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>-70%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>-65%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>-90%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R16</td>
+<td>-85%</td>
+<td>11-20</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R17</td>
+<td>-75%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two</td>
+<td>Check what changed: indexing, freshness, competing pages</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R18</td>
+<td>-65%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R19</td>
+<td>-80%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+<tr>
+<td>R20</td>
+<td>-70%</td>
+<td>1-10</td>
+<td>prior_impression_decline, page_one_or_two, low_ctr_measured_position</td>
+<td>Check title and snippet against query intent</td>
+<td>the drop is seasonal or a tracking change</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-reproducibility">7. Reproducibility</h2>
+<p>Code and notebooks: <a href="https://github.com/Hamza2-2/flyrank-ai-internship">repository</a>. Pipeline: <code>work/scripts/warehouse_extension.py</code> (stages inspect, develop, aggregate, freeze), then <code>work/scripts/evaluate_june_deviation.py</code>, <code>warehouse_receipts.py</code> and <code>build_warehouse_paper.py</code>. Receipts: <a href="downloads/warehouse_metrics.json">metrics</a>, <a href="downloads/warehouse_frozen_contract.json">frozen contract</a>, <a href="downloads/warehouse_paper_receipts.json">paper aggregates</a>. Capstone notebook: <a href="https://github.com/Hamza2-2/flyrank-ai-internship/blob/main/work/notebooks/capstone.ipynb">capstone.ipynb</a>. Access to the gated dataset is required to rerun. An earlier exploratory <a href="starter.html">study on the 30,000-row starter snapshot</a> is kept separately and its numbers are not comparable.</p>
+<h2 id="8-acknowledgments-and-data-credit">8. Acknowledgments and data credit</h2>
+<p><a href="https://flyrank.ai">Built on the FlyRank ML Internship dataset</a>.</p><p><a href="portfolio.html">See the backend proof and request an interview →</a></p></main></body></html>

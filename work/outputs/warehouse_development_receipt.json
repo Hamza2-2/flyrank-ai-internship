@@ -1,0 +1,12 @@
+{
+  "stage": "develop",
+  "status": "passed",
+  "revision": "50cbf7c3909d07be4d1b5906b4d09e882e5acbf2",
+  "aggregate_rows": 331437,
+  "query_sha256": "904651006ec0bf1374d9ff3929c96c64aabd7342928e50a8a2bfe2c952c7dd76",
+  "scope": "March query mechanics only; no model/outcome claims",
+  "june_values_accessed": false,
+  "duplicate_grain_excess": 0,
+  "cache_sha256": "1f3304690478304d2b06ebb76c35a59137dd66b2fd02030cc124deab88fa5d1f",
+  "source_code_sha256": "625f676cb5a7e4515f07956c2aeeaa2576634d7575e452ab8df5aae836d526a6"
+}

@@ -1,0 +1,324 @@
+{
+  "note": "post-hoc public aggregates; no identifiers",
+  "train": {
+    "rows": 51397,
+    "clients": 17,
+    "base_rate": 0.14465824853590675
+  },
+  "test": {
+    "rows": 12308,
+    "clients": 9,
+    "two_largest_client_share": 0.8683782905427364
+  },
+  "validation_rows": 10,
+  "signals": [
+    {
+      "signal": "log_impressions90",
+      "train_period_auc": 0.5833329004229274,
+      "june_unseen_clients_auc": 0.5689521726723055
+    },
+    {
+      "signal": "log_clicks90",
+      "train_period_auc": 0.5116503425789841,
+      "june_unseen_clients_auc": 0.527118173118598
+    },
+    {
+      "signal": "log_impressions30",
+      "train_period_auc": 0.5929546217805577,
+      "june_unseen_clients_auc": 0.5469274608313915
+    },
+    {
+      "signal": "ctr90_pct",
+      "train_period_auc": 0.420113916931438,
+      "june_unseen_clients_auc": 0.4817096759658587
+    },
+    {
+      "signal": "position90",
+      "train_period_auc": 0.4764766046191326,
+      "june_unseen_clients_auc": 0.5676653535366539
+    },
+    {
+      "signal": "position30",
+      "train_period_auc": 0.48262903655744854,
+      "june_unseen_clients_auc": 0.5545562473447739
+    },
+    {
+      "signal": "position_variation90",
+      "train_period_auc": 0.4130331578470579,
+      "june_unseen_clients_auc": 0.5380950120370251
+    },
+    {
+      "signal": "prior_momentum_pct",
+      "train_period_auc": 0.4792756472721887,
+      "june_unseen_clients_auc": 0.3904653914071518
+    },
+    {
+      "signal": "coverage90",
+      "train_period_auc": 0.45189302695147215,
+      "june_unseen_clients_auc": 0.6120702690843707
+    },
+    {
+      "signal": "coverage30",
+      "train_period_auc": 0.5036492480958138,
+      "june_unseen_clients_auc": 0.5172792595191198
+    },
+    {
+      "signal": "has_position",
+      "train_period_auc": 0.5,
+      "june_unseen_clients_auc": 0.5
+    },
+    {
+      "signal": "has_complete_clicks90",
+      "train_period_auc": 0.5,
+      "june_unseen_clients_auc": 0.5
+    },
+    {
+      "signal": "active_impression_days90",
+      "train_period_auc": 0.45189302695147215,
+      "june_unseen_clients_auc": 0.6120702690843707
+    },
+    {
+      "signal": "days_since_last_impression",
+      "train_period_auc": 0.5019327109152499,
+      "june_unseen_clients_auc": 0.505515776334479
+    }
+  ],
+  "rule_review_cases": [
+    {
+      "case": "R01",
+      "prior_30d_change": "-90%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R02",
+      "prior_30d_change": "-75%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R03",
+      "prior_30d_change": "-85%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R04",
+      "prior_30d_change": "-80%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R05",
+      "prior_30d_change": "-95%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two"
+      ],
+      "action": "Check what changed: indexing, freshness, competing pages",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R06",
+      "prior_30d_change": "-90%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R07",
+      "prior_30d_change": "-70%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two"
+      ],
+      "action": "Check what changed: indexing, freshness, competing pages",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R08",
+      "prior_30d_change": "-75%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R09",
+      "prior_30d_change": "-75%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R10",
+      "prior_30d_change": "-70%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R11",
+      "prior_30d_change": "-70%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two"
+      ],
+      "action": "Check what changed: indexing, freshness, competing pages",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R12",
+      "prior_30d_change": "-85%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R13",
+      "prior_30d_change": "-70%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R14",
+      "prior_30d_change": "-65%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R15",
+      "prior_30d_change": "-90%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R16",
+      "prior_30d_change": "-85%",
+      "position_band": "11-20",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R17",
+      "prior_30d_change": "-75%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two"
+      ],
+      "action": "Check what changed: indexing, freshness, competing pages",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R18",
+      "prior_30d_change": "-65%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R19",
+      "prior_30d_change": "-80%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    },
+    {
+      "case": "R20",
+      "prior_30d_change": "-70%",
+      "position_band": "1-10",
+      "reason_codes": [
+        "prior_impression_decline",
+        "page_one_or_two",
+        "low_ctr_measured_position"
+      ],
+      "action": "Check title and snippet against query intent",
+      "wrong_if": "the drop is seasonal or a tracking change"
+    }
+  ]
+}

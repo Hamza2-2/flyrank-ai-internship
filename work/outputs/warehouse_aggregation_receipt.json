@@ -1,0 +1,17 @@
+{
+  "stage": "aggregate",
+  "status": "passed",
+  "revision": "50cbf7c3909d07be4d1b5906b4d09e882e5acbf2",
+  "aggregate_rows": 1347924,
+  "development_fact_rows": 67141583,
+  "development_min_date": "2025-01-27",
+  "development_max_date": "2026-05-31",
+  "query_sha256": "6a63454e20b360ffa4ff8de64118cff11736eb856cd0010914679302c6ba0ef5",
+  "null_dates_or_keys": 0,
+  "unusable_impression_metrics": 0,
+  "unusable_click_metrics": 0,
+  "cache_sha256": "eeed9f1dec98d02b48d2c4a49eef53aa58a467aafb04487adb1a44c6492f9660",
+  "june_values_accessed": false,
+  "scope": "all non-June release partitions; daily grain checked within exact study windows",
+  "source_code_sha256": "625f676cb5a7e4515f07956c2aeeaa2576634d7575e452ab8df5aae836d526a6"
+}

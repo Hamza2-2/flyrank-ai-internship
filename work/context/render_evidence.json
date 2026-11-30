@@ -1,0 +1,61 @@
+{
+  "browser": "Google Chrome headless",
+  "created_date": "2026-10-09",
+  "external_actions": "none",
+  "outputs": [
+    {
+      "path": "work/assignments/FL-01_AI_Workflow_Audit_and_Tool_Setup/deliverable.pdf",
+      "size_bytes": 92608,
+      "sha256": "b540d65b3968a4125b4f54e43d7711f97a563abfe7cc7fb2c44699fa504c1306",
+      "type": "browser-printed PDF"
+    },
+    {
+      "path": "work/assignments/Draw_the_Path_Portfolio_Sitemap_and_Toolkit/deliverable.pdf",
+      "size_bytes": 89452,
+      "sha256": "5fb83310648d6f40addeda47565ebb80da027e56ee4f2051d9f49f4342a6335b",
+      "type": "browser-printed PDF"
+    },
+    {
+      "path": "work/assignments/What_Are_You_Proving/deliverable.pdf",
+      "size_bytes": 72178,
+      "sha256": "13a5c88dae8e9baf593121aa707b5d31610728e8e07a4875df5c75dbd3e0c495",
+      "type": "browser-printed PDF"
+    },
+    {
+      "path": "work/capstones/FL_General_AI_Fluency_Impact_Project/deliverable.pdf",
+      "size_bytes": 91597,
+      "sha256": "1a93a01f937cc43169dcfc2423f5b5c0267ffa66aabacf34ded583f16464cc21",
+      "type": "browser-printed PDF"
+    },
+    {
+      "path": "work/capstones/Send_the_Link_Launch_Demo_and_Story/deliverable.pdf",
+      "size_bytes": 91469,
+      "sha256": "674e6b6a9dd99dd8fe34c678e53b4325738cb0bb0ad99692134754054f0d6493",
+      "type": "browser-printed PDF"
+    },
+    {
+      "path": "work/assignments/Draw_the_Path_Portfolio_Sitemap_and_Toolkit/sitemap.png",
+      "size_bytes": 83393,
+      "sha256": "66c9811d9b9eca695b7e176c67412482ceb6dd2b03408d270d7447d8c51d1eaa",
+      "type": "actual local browser screenshot"
+    },
+    {
+      "path": "work/assignments/Draw_the_Path_Portfolio_Sitemap_and_Toolkit/context_doc_screenshot.png",
+      "size_bytes": 261412,
+      "sha256": "af5be46c1cac910cfc35d867cbf18386cf147d546a53267d848e3575fa78d1d9",
+      "type": "actual local browser screenshot"
+    },
+    {
+      "path": "work/assignments/Draw_the_Path_Portfolio_Sitemap_and_Toolkit/pressure_test_screenshot.png",
+      "size_bytes": 187204,
+      "sha256": "eb102d3fce73e1343975c37e635b12aa5799e9337dd15ca99987310af4610d29",
+      "type": "actual local browser screenshot"
+    },
+    {
+      "path": "work/context/reminder_screenshot.png",
+      "size_bytes": 69947,
+      "sha256": "86fc1bf04a0151f046e27afe3a429993dfd6eda7dbb5b0aaab71443c3e596e44",
+      "type": "actual local browser screenshot"
+    }
+  ]
+}
